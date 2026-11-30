@@ -17,6 +17,9 @@ ProxyPassReverse /logout.php http://192.168.62.10/logout.php
 ProxyPass /plantAPI http://192.168.62.10/plantAPI.php
 ProxyPassReverse /plantAPI http://192.168.62.10/plantAPI.php
 
+ProxyPass /weatherAPI http://192.168.62.10/weatherAPI.php
+ProxyPassReverse /weatherAPI http://192.168.62.10/weatherAPI.php
+
 
 
 </VirtualHost>

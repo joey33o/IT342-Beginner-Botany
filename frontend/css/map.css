@@ -43,20 +43,14 @@
 
 /* ===== Map ===== */
 
-/* The street map fills its panel, with rounded corners. */
-.map-art {
+/* The Google Map fills its panel, with rounded corners. */
+.map-frame {
     width: 100%;
     height: 100%;
-    min-height: 300px;
+    min-height: 360px;
+    border: 0;
     border-radius: 0.75rem;
     display: block;
-}
-
-/* Street and park names on the map. */
-.map-label text {
-    font-size: 11px;
-    fill: #6b7a70;
-    font-weight: 600;
 }
 
 
@@ -216,4 +210,47 @@
 
 .plant-facts dd {
     margin: 0;
+}
+
+/* ===== Weekly forecast ===== */
+
+/* The days sit side by side and wrap onto more rows on smaller screens. */
+.weather-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 0.75rem;
+}
+
+/* The loading / error message stretches across the whole row. */
+.weather-list .text-muted {
+    grid-column: 1 / -1;
+}
+
+/* One box per day. */
+.weather-day {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.75rem 0.5rem;
+    background-color: var(--verdant-50);
+    border-radius: 0.75rem;
+    text-align: center;
+    color: var(--verdant-900);
+}
+
+.weather-icon {
+    font-size: 2rem;
+    line-height: 1;
+}
+
+/* High / low temperatures. */
+.weather-temps {
+    font-weight: 600;
+}
+
+/* Short forecast words like "Mostly Sunny". */
+.weather-words {
+    font-size: 0.8rem;
+    color: #5c6b62;
 }
