@@ -142,13 +142,20 @@ form.addEventListener("submit", async (event) => {
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(newUser)
             });
-            if (response.status === 409) throw new Error("That username or email is already taken.");
-            if (!response.ok) throw new Error("We couldn't create your account. Please try again.");
+            const data = await response.json();
+            if (!response.ok || data.success !== true) {
+                throw new Error(data.message || "We couldn't create your account. Please try again.");
+            }
+            showMessage(data.message || "Check your email for the verification code.", "success");
+            button.textContent = "Code sent";
+            form.password.value = "";
+            form.confirm.value = "";
+            document.getElementById("verificationNextSteps").classList.remove("d-none");
+            window.location.href = "/html/login.html?verification=pending";
+            return;
         }
 
-        // It worked: show a green message, then go to the login page after 1.5 seconds.
-        showMessage("Account created! Taking you to the login page...", "success");
-        setTimeout(() => { window.location.href = "login.html"; }, 1500);
+        throw new Error("Registration is unavailable. Please try again later.");
     } catch (err) {
         // It didn't work: show why and let them try again.
         showMessage(err.message, "danger");

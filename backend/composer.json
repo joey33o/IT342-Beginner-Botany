@@ -1,0 +1,11 @@
+{
+    "name": "beginner-botany/backend",
+    "description": "SMTP delivery for account email verification",
+    "type": "project",
+    "require": {
+        "php": "^8.2",
+        "ext-pdo": "*",
+        "ext-openssl": "*",
+        "phpmailer/phpmailer": "^7.0"
+    }
+}
