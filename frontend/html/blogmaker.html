@@ -55,7 +55,7 @@
       </nav>
     </header>
 
-    <header id="loggedOutNAVBAR">
+    <header id="loggedInNAVBAR">
       <nav
         class="navbar navbar-expand-md navbar-dark navbar-verdant"
         aria-label="Main"
@@ -80,13 +80,18 @@
                 <a class="nav-link" href="home.html">Home</a>
               </li>
               <li class="nav-item">
+                <a class="nav-link" href="map.html">Weather Map</a>
+              </li>
+              <li class="nav-item">
                 <a class="nav-link" href="blog.html">Blog</a>
               </li>
               <li class="nav-item">
                 <a class="nav-link" href="about.html">About Us</a>
               </li>
-              <li class="nav-item">
-                <a class="nav-link" href="login.html">Login</a>
+              <li class="nav-item ms-2">
+                <a class="btn btn-danger text-white" href="/logout.php">
+                  Logout
+                </a>
               </li>
             </ul>
           </div>
@@ -99,11 +104,7 @@
         <section class="blog-maker-card">
           <h2 class="blog-maker-title">Create New Blog Post</h2>
 
-          <form
-            action="submit_blog.php"
-            method="POST"
-            enctype="multipart/form-data"
-          >
+          <form method="POST" enctype="multipart/form-data">
             <!-- Photo Upload Section -->
             <div class="mb-4">
               <span class="d-block blog-maker-label">Add Photo</span>
@@ -169,5 +170,6 @@
     </main>
 
     <script src="../js/authentication.js"></script>
+    <script src="../js/blogmaker.js"></script>
   </body>
 </html>
