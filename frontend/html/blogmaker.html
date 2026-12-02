@@ -100,7 +100,7 @@
           <h2 class="blog-maker-title">Create New Blog Post</h2>
 
           <form
-            action="/submit-post"
+            action="submit_blog.php"
             method="POST"
             enctype="multipart/form-data"
           >
@@ -116,8 +116,9 @@
                 <input
                   type="file"
                   id="add-photo"
-                  name="post_photo"
+                  name="blog_photo"
                   accept="image/*"
+                  required
                   hidden
                 />
               </label>
@@ -125,30 +126,30 @@
 
             <!-- Header Section -->
             <div class="mb-4">
-              <label for="post-header" class="form-label blog-maker-label"
+              <label for="blog-header" class="form-label blog-maker-label"
                 >Header</label
               >
               <input
                 type="text"
                 class="form-control"
-                id="post-header"
-                name="post_header"
-                placeholder="Enter post title..."
+                id="blog-header"
+                name="blog_header"
+                placeholder="Enter blog title..."
                 required
               />
             </div>
 
             <!-- Description Section -->
             <div class="mb-4">
-              <label for="post-description" class="form-label blog-maker-label"
+              <label for="blog-description" class="form-label blog-maker-label"
                 >Description</label
               >
               <textarea
                 class="form-control"
-                id="post-description"
-                name="post_description"
+                id="blog-description"
+                name="blog_description"
                 rows="8"
-                placeholder="Write your botanical post here..."
+                placeholder="Write your botanical blog here..."
                 required
               ></textarea>
             </div>
@@ -156,12 +157,17 @@
             <!-- Action Buttons -->
             <div class="d-flex justify-content-end gap-2">
               <button type="submit" class="btn btn-primary px-4">
-                Publish Post
+                Publish Blog
+              </button>
+              <button type="button" class="btn btn-verdant-draft px-4">
+                Save Draft
               </button>
             </div>
           </form>
         </section>
       </div>
     </main>
+
+    <script src="../js/authentication.js"></script>
   </body>
 </html>

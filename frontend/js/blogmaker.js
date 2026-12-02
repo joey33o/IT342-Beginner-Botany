@@ -1,0 +1,75 @@
+const API_BASE = "/";
+
+window.authReady.then((username) => {
+  if (username) {
+    console.log("Logged in as: " + username);
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const form =
+    document.querySelector(".blog-maker-form") ||
+    document.querySelector("form");
+  if (!form) return;
+
+  const photoInput = document.getElementById("add-photo");
+  const headerInput = document.getElementById("post-header");
+  const descriptionInput = document.getElementById("post-description");
+  const submitBtn = form.querySelector('button[type="submit"]');
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    const header = headerInput ? headerInput.value.trim() : "";
+    const description = descriptionInput ? descriptionInput.value.trim() : "";
+    const photoFile =
+      photoInput && photoInput.files ? photoInput.files[0] : null;
+
+    if (!photoFile) {
+      alert("Please select a photo before publishing.");
+      return;
+    }
+
+    if (!header || !description) {
+      alert("Please enter both a header and a description.");
+      return;
+    }
+
+    const formData = new FormData();
+    formData.append("blog_photo", photoFile);
+    formData.append("blog_header", header);
+    formData.append("blog_description", description);
+
+    const originalText = submitBtn ? submitBtn.textContent : "Publish Post";
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Publishing...";
+    }
+
+    try {
+      const response = await fetch(API_BASE + "backend/code/submit_blog.php", {
+        method: "POST",
+        credentials: "include",
+        body: formData,
+      });
+
+      const data = await response.json();
+
+      if (!response.ok || !data.success) {
+        alert(data.message || "Could not publish blog post.");
+        return;
+      }
+
+      alert("Blog post published!");
+      form.reset();
+    } catch (error) {
+      console.error("Error submitting blog:", error);
+      alert("Something went wrong while publishing. Please try again.");
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+      }
+    }
+  });
+});
