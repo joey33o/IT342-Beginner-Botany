@@ -41,4 +41,10 @@ ProxyPassReverse /html/FeaturedPlants.html http://192.168.62.10/featuredPlants.p
 ProxyPass /blogAPI http://192.168.62.10/blogPost.php
 ProxyPassReverse /blogAPI http://192.168.62.10/blogPost.php
 
+ProxyPass /api/get-items http://192.168.62.10/get_items.php
+ProxyPassReverse /api/get-items http://192.168.62.10/get_items.php
+
+ProxyPass /api/get-item-details http://192.168.62.10/get_item_details.php
+ProxyPassReverse /api/get-item-details http://192.168.62.10/get_item_details.php
+
 </VirtualHost>

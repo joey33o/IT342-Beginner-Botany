@@ -12,7 +12,7 @@ if ($query === '') {
 
 try {
     // Use LIMIT 1 since you are populating a single item's detail view
-    $stmt = $pdo->prepare("SELECT * FROM your_table WHERE name = :query LIMIT 1");
+    $stmt = $pdo->prepare("SELECT * FROM blogs WHERE header = :query LIMIT 1");
     $stmt->execute([':query' => $query]);
     $item = $stmt->fetch(PDO::FETCH_ASSOC);
 

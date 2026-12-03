@@ -4,7 +4,7 @@ require_once 'db.php'; // Adjust path to your connection file containing $pdo
 
 try {
     // Replace 'your_table' with your actual table name
-    $stmt = $pdo->query("SELECT name, description FROM your_table");
+    $stmt = $pdo->query("SELECT header, description FROM blogs");
     $items = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     echo json_encode($items);
