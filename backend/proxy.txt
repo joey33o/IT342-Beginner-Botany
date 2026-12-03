@@ -23,4 +23,6 @@ ProxyPassReverse /weatherAPI http://192.168.62.10/weatherAPI.php
 ProxyPass        /html/submitBlog.html http://192.168.62.10/submitBlog.php
 ProxyPassReverse /html/submitBlog.html http://192.168.62.10/submitBlog.php
 
+ProxyPass /uploads/ http://192.168.62.10/uploads/
+ProxyPassReverse /uploads/ http://192.168.62.10/uploads/
 </VirtualHost>
