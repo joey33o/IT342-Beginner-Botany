@@ -5,15 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Beginner Botany</title>
     <!-- Bootstrap style kit; the "integrity" code is a fingerprint, so the browser rejects the file if anyone tampers with it. -->
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
-      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
-      crossorigin="anonymous"
-    />
-    <!-- Our styles load after Bootstrap, so ours win (green instead of blue). -->
-    <link rel="stylesheet" href="../css/theme.css" />
-    <link rel="stylesheet" href="../css/map.css" />
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+          integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+          crossorigin="anonymous">
+<!-- Our styles load after Bootstrap, so ours win (green instead of blue). -->
+    <link rel="stylesheet" href="../css/theme.css">
+    <link rel="stylesheet" href="../css/map.css">
+        <link rel="stylesheet" href="../css/searchbar.css">
 
     <link rel="stylesheet" href="../css/home.css" />
   </head>
@@ -186,13 +185,19 @@
 
         <!-- Section 3: Plant Search Bar -->
         <section class="card search-section">
-          <h2>Plant Search</h2>
-          <div class="search-box">
-            <input type="text" placeholder="Search for plants..." />
-            <button class="btn btn-secondary">Search</button>
-          </div>
+        <h2>Plant Search</h2>
+                <div class="search-wrapper">
+                <div class="search-box">
+                <input id="searchBarCustom" type="text" placeholder="Search for plants..." autocomplete="off" />
+                <button id="searchBtnCustom" type="button" class="btn btn-secondary">Search</button>
+                </div>
+                <!-- Live dropdown results container -->
+                <div id="searchResultsCustom" class="search-results"></div>
+                </div>
         </section>
-      </div>
+
+        <!-- Populated when a plant is selected or searched -->
+        <section id="plantDetailContainer" class="card plant-details" style="display: none;"></section>
       <!-- Section 4: Article Section -->
 
       <!-- User Box -->
