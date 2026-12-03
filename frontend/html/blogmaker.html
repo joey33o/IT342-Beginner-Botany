@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Maker</title>
+    <!-- Bootstrap style kit; the "integrity" code is a fingerprint, so the browser rejects the file if anyone tampers with it. -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <!-- Our styles load after Bootstrap, so ours win (green instead of blue). -->
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/blogmaker.css" />
+  </head>
+  <body>
+    <header id="loggedOutNAVBAR">
+      <nav
+        class="navbar navbar-expand-md navbar-dark navbar-verdant"
+        aria-label="Main"
+      >
+        <!-- The <div>s here are only for Bootstrap's layout; they mean nothing to screen readers. -->
+        <div class="container">
+          <a class="navbar-brand" href="home.html">🌱 Beginner Botany</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="home.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="blog.html">Blog</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About Us</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="login.html">Login</a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <header id="loggedInNAVBAR">
+      <nav
+        class="navbar navbar-expand-md navbar-dark navbar-verdant"
+        aria-label="Main"
+      >
+        <!-- The <div>s here are only for Bootstrap's layout; they mean nothing to screen readers. -->
+        <div class="container">
+          <a class="navbar-brand" href="home.html">🌱 Beginner Botany</a>
+          <button
+            class="navbar-toggler"
+            type="button"
+            data-bs-toggle="collapse"
+            data-bs-target="#mainNav"
+            aria-controls="mainNav"
+            aria-expanded="false"
+            aria-label="Open menu"
+          >
+            <span class="navbar-toggler-icon"></span>
+          </button>
+          <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav ms-auto">
+              <li class="nav-item">
+                <a class="nav-link" href="home.html">Home</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="map.html">Weather Map</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="blog.html">Blog</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="blogmaker.html">Blog Maker</a>
+              </li>
+              <li class="nav-item">
+                <a class="nav-link" href="about.html">About Us</a>
+              </li>
+              <li class="nav-item ms-2">
+                <a class="btn btn-danger text-white" href="/logout.php">
+                  Logout
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main class="container">
+      <div class="blog-maker-wrapper">
+        <section class="blog-maker-card">
+          <h2 class="blog-maker-title">Create New Blog Post</h2>
+
+          <form method="POST" enctype="multipart/form-data">
+            <!-- Photo Upload Section -->
+            <div class="mb-4">
+              <span class="d-block blog-maker-label">Add Photo</span>
+              <label for="add-photo" class="photo-upload-zone">
+                <span class="photo-upload-icon">🖼️</span>
+                <span class="photo-upload-heading">Add Feature Photo</span>
+                <span class="photo-upload-subtext"
+                  >Drag &amp; drop or click to upload your plant photo</span
+                >
+                <!-- Announce the selected file and make its name visible. -->
+                <span
+                  class="photo-upload-status"
+                  id="photo-upload-status"
+                  role="status"
+                  aria-live="polite"
+                ></span>
+                <input
+                  type="file"
+                  id="add-photo"
+                  name="blog_photo"
+                  accept="image/*"
+                  required
+                  hidden
+                />
+              </label>
+            </div>
+
+            <!-- Header Section -->
+            <div class="mb-4">
+              <label for="blog-header" class="form-label blog-maker-label"
+                >Header</label
+              >
+              <input
+                type="text"
+                class="form-control"
+                id="blog-header"
+                name="blog_header"
+                placeholder="Enter blog title..."
+                required
+              />
+            </div>
+
+            <!-- Description Section -->
+            <div class="mb-4">
+              <label for="blog-description" class="form-label blog-maker-label"
+                >Description</label
+              >
+              <textarea
+                class="form-control"
+                id="blog-description"
+                name="blog_description"
+                rows="8"
+                placeholder="Write your botanical blog here..."
+                required
+              ></textarea>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="d-flex justify-content-end gap-2">
+              <button type="submit" class="btn btn-primary px-4">
+                Publish Blog
+              </button>
+            </div>
+          </form>
+        </section>
+      </div>
+    </main>
+
+    <script src="../js/authentication.js"></script>
+    <script src="../js/blogmaker.js"></script>
+  </body>
+</html>

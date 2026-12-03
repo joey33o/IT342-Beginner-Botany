@@ -1,0 +1,104 @@
+/* ===== BLOG MAKER PAGE STYLES: loaded after Bootstrap & theme.css ===== */
+
+.blog-maker-wrapper {
+  width: 100%;
+  margin: 2.5rem auto;
+}
+
+/* White rounded card matching the homepage layout */
+.blog-maker-card {
+  background-color: #ffffff;
+  border: 1px solid #dee2e6;
+  border-radius: 0.75rem;
+  padding: 2rem;
+  box-shadow: 0 2px 6px rgba(27, 67, 50, 0.06);
+}
+
+/* Heading styled in your darkest verdant green */
+.blog-maker-title {
+  color: var(--verdant-900);
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+}
+
+/* Field labels ("add photo", "Header", "Description") */
+.blog-maker-label {
+  font-weight: 600;
+  color: var(--verdant-900);
+  margin-bottom: 0.5rem;
+}
+
+/* Dashed photo upload zone */
+.photo-upload-zone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2.75rem 1.5rem;
+  background-color: var(--verdant-50);
+  border: 2px dashed var(--verdant-600);
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease;
+}
+
+.photo-upload-zone:hover {
+  background-color: var(--verdant-100);
+  border-color: var(--verdant-800);
+}
+
+/* Highlight the upload target while a file is being dragged over it. */
+.photo-upload-zone.is-dragover {
+  background-color: var(--verdant-100);
+  border-color: var(--verdant-800);
+  border-style: solid;
+}
+
+/* Show the selected filename only after a file has been chosen or dropped. */
+.photo-upload-status {
+  display: none;
+  margin-top: 0.75rem;
+  color: var(--verdant-900);
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.photo-upload-status.is-visible {
+  display: block;
+}
+
+.photo-upload-icon {
+  font-size: 2rem;
+  color: var(--verdant-800);
+  margin-bottom: 0.5rem;
+  line-height: 1;
+}
+
+.photo-upload-heading {
+  font-weight: 600;
+  color: var(--verdant-900);
+  font-size: 1.05rem;
+}
+
+.photo-upload-subtext {
+  color: #5c6b64;
+  font-size: 0.875rem;
+  margin-top: 0.25rem;
+}
+
+/* Secondary "Save Draft" button styled with soft verdant tints */
+.btn-verdant-draft {
+  background-color: var(--verdant-100);
+  color: var(--verdant-900);
+  border: 1px solid var(--verdant-200);
+  font-weight: 500;
+}
+
+.btn-verdant-draft:hover {
+  background-color: var(--verdant-200);
+  color: var(--verdant-900);
+}

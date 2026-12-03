@@ -29,6 +29,16 @@ ProxyPassReverse /plantAPI http://192.168.62.10/plantAPI.php
 ProxyPass /weatherAPI http://192.168.62.10/weatherAPI.php
 ProxyPassReverse /weatherAPI http://192.168.62.10/weatherAPI.php
 
+ProxyPass        /html/submitBlog.html http://192.168.62.10/submitBlog.php
+ProxyPassReverse /html/submitBlog.html http://192.168.62.10/submitBlog.php
 
+ProxyPass /uploads/ http://192.168.62.10/uploads/
+ProxyPassReverse /uploads/ http://192.168.62.10/uploads/
+
+ProxyPass        /html/FeaturedPlants.html http://192.168.62.10/featuredPlants.php
+ProxyPassReverse /html/FeaturedPlants.html http://192.168.62.10/featuredPlants.php
+
+ProxyPass /blogAPI http://192.168.62.10/blogPost.php
+ProxyPassReverse /blogAPI http://192.168.62.10/blogPost.php
 
 </VirtualHost>
