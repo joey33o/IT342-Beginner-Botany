@@ -50,6 +50,27 @@
   border-color: var(--verdant-800);
 }
 
+/* Highlight the upload target while a file is being dragged over it. */
+.photo-upload-zone.is-dragover {
+  background-color: var(--verdant-100);
+  border-color: var(--verdant-800);
+  border-style: solid;
+}
+
+/* Show the selected filename only after a file has been chosen or dropped. */
+.photo-upload-status {
+  display: none;
+  margin-top: 0.75rem;
+  color: var(--verdant-900);
+  font-size: 0.875rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.photo-upload-status.is-visible {
+  display: block;
+}
+
 .photo-upload-icon {
   font-size: 2rem;
   color: var(--verdant-800);

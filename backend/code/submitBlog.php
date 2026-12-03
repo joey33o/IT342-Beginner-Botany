@@ -47,9 +47,9 @@ if (!is_string($header)) {
 }
 $header = trim($header);
 
-if (mb_strlen($header) < 3 || mb_strlen($header) > 255) {
-    rejectBlogInput(400, "Header must be between 3 and 255 characters.");
-}
+// if (mb_strlen($header) < 3 || mb_strlen($header) > 255) {
+//     rejectBlogInput(400, "Header must be between 3 and 255 characters.");
+// }
 
 // Trim whitespace and make sure description isn't blank
 if (!is_string($description)) {

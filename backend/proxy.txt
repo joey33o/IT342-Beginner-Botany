@@ -20,6 +20,7 @@ ProxyPassReverse /plantAPI http://192.168.62.10/plantAPI.php
 ProxyPass /weatherAPI http://192.168.62.10/weatherAPI.php
 ProxyPassReverse /weatherAPI http://192.168.62.10/weatherAPI.php
 
-
+ProxyPass        /html/submitBlog.html http://192.168.62.10/submitBlog.php
+ProxyPassReverse /html/submitBlog.html http://192.168.62.10/submitBlog.php
 
 </VirtualHost>

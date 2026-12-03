@@ -1,5 +1,3 @@
-const API_BASE = "/";
-
 window.authReady.then((username) => {
   if (username) {
     console.log("Logged in as: " + username);
@@ -13,9 +11,57 @@ document.addEventListener("DOMContentLoaded", () => {
   if (!form) return;
 
   const photoInput = document.getElementById("add-photo");
-  const headerInput = document.getElementById("post-header");
-  const descriptionInput = document.getElementById("post-description");
+  // Use the form's actual IDs so validation reads the entered text.
+  const headerInput = document.getElementById("blog-header");
+  const descriptionInput = document.getElementById("blog-description");
   const submitBtn = form.querySelector('button[type="submit"]');
+  const uploadZone = document.querySelector(".photo-upload-zone");
+  const photoStatus = document.getElementById("photo-upload-status");
+
+  const showPhoto = (file) => {
+    if (!photoStatus) return;
+
+    photoStatus.textContent = file ? `Selected: ${file.name}` : "";
+    photoStatus.classList.toggle("is-visible", Boolean(file));
+  };
+
+  if (photoInput) {
+    photoInput.addEventListener("change", () => {
+      showPhoto(photoInput.files && photoInput.files[0]);
+    });
+  }
+
+  if (uploadZone && photoInput) {
+    uploadZone.addEventListener("dragover", (event) => {
+      event.preventDefault();
+      uploadZone.classList.add("is-dragover");
+    });
+
+    uploadZone.addEventListener("dragleave", (event) => {
+      if (!uploadZone.contains(event.relatedTarget)) {
+        uploadZone.classList.remove("is-dragover");
+      }
+    });
+
+    uploadZone.addEventListener("drop", (event) => {
+      event.preventDefault();
+      uploadZone.classList.remove("is-dragover");
+
+      const file = event.dataTransfer.files[0];
+      if (!file) return;
+
+      // Put the dropped file in the input so the existing submit flow uploads it.
+      const transfer = new DataTransfer();
+      transfer.items.add(file);
+      photoInput.files = transfer.files;
+      showPhoto(file);
+    });
+  }
+
+  form.addEventListener("reset", () => {
+    showPhoto(null);
+    if (uploadZone) uploadZone.classList.remove("is-dragover");
+  });
 
   form.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -47,7 +93,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     try {
-      const response = await fetch(API_BASE + "backend/code/submit_blog.php", {
+      const response = await fetch("/html/submitBlog.html", {
         method: "POST",
         credentials: "include",
         body: formData,
