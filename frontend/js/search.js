@@ -1,22 +1,21 @@
-let availablePlants = [];
+let availablePosts = [];
 
 const searchInput = document.getElementById('searchBarCustom');
 const searchButton = document.getElementById('searchBtnCustom');
 const resultsDropdown = document.getElementById('searchResultsCustom');
-const detailContainer = document.getElementById('plantDetailContainer');
 
-// 1. Load all plants on page load
+// 1. Load all blog posts (id, header, description) on page load
 document.addEventListener('DOMContentLoaded', async () => {
     try {
-        const response = await fetch('/api/get_items.php');
+        const response = await fetch('/api/get-items');
         if (!response.ok) throw new Error(`Status: ${response.status}`);
-        availablePlants = await response.json();
+        availablePosts = await response.json();
     } catch (error) {
-        console.error('Failed to load plants:', error);
+        console.error('Failed to load posts:', error);
     }
 });
 
-// 2. Filter stored plants as the user types
+// 2. Filter stored posts as the user types
 searchInput.addEventListener('input', (event) => {
     const query = event.target.value.trim().toLowerCase();
 
@@ -25,86 +24,71 @@ searchInput.addEventListener('input', (event) => {
         return;
     }
 
-    const matches = availablePlants.filter(plant =>
-        plant.name.toLowerCase().includes(query)
+    const matches = availablePosts.filter(post =>
+        (post.header || '').toLowerCase().includes(query)
     );
 
     renderDropdown(matches);
 });
 
-// 3. Trigger search on Enter key OR Search button click
+// 3. Handle Enter key or Search button click
 searchInput.addEventListener('keydown', (event) => {
     if (event.key === 'Enter') {
         event.preventDefault();
-        triggerSearch();
+        handleSearchSubmit();
     }
 });
 
 searchButton.addEventListener('click', () => {
-    triggerSearch();
+    handleSearchSubmit();
 });
 
-// 4. Allow clicking a dropdown item directly
+// 4. Handle clicking a dropdown item directly using its stored ID
 resultsDropdown.addEventListener('click', (event) => {
     const item = event.target.closest('.dropdown-item');
     if (!item) return;
 
-    searchInput.value = item.textContent;
-    resultsDropdown.innerHTML = '';
-    fetchPlantDetails(item.textContent);
+    const postId = item.dataset.id;
+    if (postId) {
+        window.location.href = `blogpost.html?id=${encodeURIComponent(postId)}`;
+    }
 });
 
-// Close dropdown if user clicks outside the search area
+// Close dropdown if clicking outside
 document.addEventListener('click', (event) => {
     if (!event.target.closest('.search-wrapper')) {
         resultsDropdown.innerHTML = '';
     }
 });
 
-function triggerSearch() {
-    const query = searchInput.value.trim();
-    if (!query) return;
-    resultsDropdown.innerHTML = '';
-    fetchPlantDetails(query);
-}
+function handleSearchSubmit() {
+    const rawQuery = searchInput.value.trim();
+    if (!rawQuery) return;
 
-async function fetchPlantDetails(query) {
-    try {
-        const response = await fetch(`/api/get_item_details.php?q=${encodeURIComponent(query)}`);
+    const query = rawQuery.toLowerCase();
 
-        if (response.status === 404) {
-            window.location.href = '/404.html';
-            return;
-        }
+    // Look for an exact header match first, or fall back to a partial match
+    const match =
+        availablePosts.find(post => (post.header || '').toLowerCase() === query) ||
+        availablePosts.find(post => (post.header || '').toLowerCase().includes(query));
 
-        if (!response.ok) throw new Error(`Status: ${response.status}`);
-
-        const plant = await response.json();
-        populatePage(plant);
-
-    } catch (error) {
-        console.error('Error fetching plant details:', error);
+    if (match && match.id) {
+        window.location.href = `blogpost.html?id=${encodeURIComponent(match.id)}`;
+    } else {
+        window.location.href = '/404.html';
     }
 }
 
 function renderDropdown(matches) {
     if (matches.length === 0) {
-        resultsDropdown.innerHTML = '<div class="no-match">No matching plants found</div>';
+        resultsDropdown.innerHTML = '<div class="no-match">No matching posts found</div>';
         return;
     }
 
     resultsDropdown.innerHTML = matches
         .slice(0, 8)
-        .map(plant => `<div class="dropdown-item">${escapeHTML(plant.name)}</div>`)
+        .map(post => `<div class="dropdown-item" data-id="${escapeHTML(post.id)}">${escapeHTML(post.header)}</div>`)
         .join('');
-}
-
-function populatePage(plant) {
-    detailContainer.style.display = 'block';
-    detailContainer.innerHTML = `
-        <h3>${escapeHTML(plant.name)}</h3>
-        <p>${escapeHTML(plant.description)}</p>
-    `;
 }
 
 function escapeHTML(str) {

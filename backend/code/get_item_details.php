@@ -1,6 +1,6 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-require_once 'db.php'; // Adjust path to your connection file containing $pdo
+require_once "/var/www/private/connection.php";// Adjust path to your connection file containing $pdo
 
 $query = trim($_GET['q'] ?? '');
 
