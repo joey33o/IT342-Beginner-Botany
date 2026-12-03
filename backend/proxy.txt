@@ -2,6 +2,15 @@
 
 ProxyPreserveHost On
 
+# Shiv: email verification endpoints. Joseph replaces backend IP for deployment.
+# Local UTM backend: 192.168.64.2; original VMware backend: 192.168.62.10.
+
+ProxyPass /api/verify-email http://192.168.62.10/verifyEmail.php
+ProxyPassReverse /api/verify-email http://192.168.62.10/verifyEmail.php
+
+ProxyPass /api/resend-verification http://192.168.62.10/resendVerification.php
+ProxyPassReverse /api/resend-verification http://192.168.62.10/resendVerification.php
+
 ProxyPass /html/loginBACK.html http://192.168.62.10/loginBACK.php
 ProxyPassReverse /html/loginBACK.html http://192.168.62.10/loginBACK.php
 

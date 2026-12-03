@@ -3,8 +3,11 @@
 ini_set("pcre.jit", "0");
 header("Content-Type: application/json");
 
-require_once "/var/www/private/connection.php";
-session_start();
+require_once __DIR__ . "/emailVerification.php";
+$data = verificationPost();
+try {
+    require_once "/var/www/private/connection.php";
+    verificationStartSession();
 
 //1) decide if the HTTP method is POSt and if not send them out 
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -13,11 +16,6 @@ session_start();
         }
 
 //2) Validate client input and exit script with error code if not
-        try {
-            $data = json_decode(file_get_contents("php://input"), true, 512, JSON_THROW_ON_ERROR);
-        } catch (JsonException $error) {
-            rejectRegistrationInput(400, "Send valid JSON.");
-        }
 //3) Set up dat we need to work with
         $username = $data["username"] ?? null;
         $email = $data["email"] ?? null;
@@ -33,7 +31,8 @@ session_start();
         // A single supplementary character counts as two in JavaScript.
         $emailSuffix = '(?:' . $emailPart . '{2,}|[\x{10000}-\x{10FFFF}])';
         $emailRegex = '/\A' . $emailPart . '+@' . $emailPart . '+\.' . $emailSuffix . '\z/u';
-        if (!is_string($email) || preg_match($emailRegex, $email) !== 1) {
+        if (!is_string($email) || strlen($email) > 254 || preg_match($emailRegex, $email) !== 1
+            || !filter_var($email, FILTER_VALIDATE_EMAIL)) {
             rejectRegistrationInput(400, "Enter a valid email address.");
         }
 
@@ -46,24 +45,30 @@ session_start();
         }
 
 //5) Check for duplicate email within database and send back response 
+        if (!verificationRequestLimit($pdo)) {
+            rejectRegistrationInput(429, "Too many requests. Please try again later.");
+        }
         checkEmailExists($pdo, $email);
         checkUsernameExists($pdo, $username);
-        $dbresponse = attemptRegister($pdo, [
-            "username" => $username,
-            "email" => $email,
-            "password" => $password,
-            "zip" => $zip,
-        ]);
-
-        if ($dbresponse) {
-            echo json_encode([
-                "success" => true,
-                "message" => "Login successful",
-                "redirect" => "/html/map.html",
-            ]);
-        } else {
-            echo json_encode(["success" => "No DB response from register"]);
+        if (!verificationCanSend($_SESSION, time())) {
+            rejectRegistrationInput(429, "Wait at least a minute between emails. You can request up to 5 per hour.");
         }
+        $code = verificationGenerateCode();
+        $draft = verificationDraft([
+            "username" => $username, "email" => $email, "password" => $password, "zip" => $zip,
+        ], $code, time());
+        // No INSERT into users yet. Mail must be accepted before saving a draft.
+        verificationSendMail(verificationMailConfig(), $email, $code);
+        session_regenerate_id(true);
+        $_SESSION["pending_registration"] = $draft;
+        verificationRememberSend($_SESSION, time());
+        verificationJson(200, ["success" => true, "verificationRequired" => true,
+            "message" => "We sent a 6-digit code. Enter your registration details on the login page, then verify the code to finish creating your account.",
+            "redirect" => "/html/login.html"]);
+} catch (Throwable $error) {
+    error_log("Registration verification failed; check private mail setup and database availability.");
+    rejectRegistrationInput(503, "Could not send the verification code. Your account has not been created. Please try again later.");
+}
 
 
 /*
@@ -86,86 +91,6 @@ function rejectRegistrationInput($status, $message){
     http_response_code($status);
     echo json_encode(["success" => false, "message" => $message]);
     exit;
-}
-
-//PDO to register the USER
-function attemptRegister($pdo, $cleanJSON){
-        //Set up PDO request 
-        $sql = "INSERT INTO users (username, email, password, zip)
-                VALUES (:username, :email, :password, :zip)";
-
-        //Use a try catch to look for any errors
-        try {
-            $stmt = $pdo->prepare($sql);
-            
-            //will hold true or false if the SQL worked 
-            $result = $stmt->execute([
-                ":username" => $cleanJSON["username"],
-                ":email"     => $cleanJSON["email"],
-                //using password_hash to hash the password before inserting into the DB
-                ":password"  => password_hash($cleanJSON["password"], PASSWORD_DEFAULT),
-                ":zip"      => $cleanJSON["zip"]
-            ]);
-
-            //check if the SQL succeded return true or false
-            if ($result) {
-                //this is MySQL code to get the last inputed index and use that to grab the user data from table
-                $newUserId = $pdo->lastInsertId();
-
-                //prepre the sql to get everything where id = the id we got above
-                $userStmt = $pdo->prepare("SELECT * FROM users WHERE id = :id");
-                $userStmt->execute([':id' => $newUserId]);
-                
-                //return the proper JSON
-                return $userStmt->fetch(PDO::FETCH_ASSOC);
-
-            } else {
-                return false;
-            }
-        } catch (PDOException $e) {
-            //Log the error message for debugging
-            error_log("Registration SQL error: " . $e->getMessage());
-            return false;
-        }       
-}
-
-//function to grab user data to prepare to send it back to client
-function serverReturn($dbresponse){
-        //if the data exists
-        if($dbresponse){
-
-                //establish proper http code
-                http_response_code(200);
-
-                //get Session Token
-                $sessionToken = 123;
-
-                //$sessionToken = require createToken.php
-
-                //build out template for proper response
-                $goodResponse = [
-                        "token" => $sessionToken,
-                        "userID" => $dbresponse["id"],
-                        "name" => $dbresponse["firstname"],
-                        "type" => $dbresponse["type"]
-                ];
-
-                //send out data and exit
-                echo json_encode($goodResponse);
-                exit;
-        }else {
-                //create an error response for the front end to catch
-                http_response_code(400);
-
-                //build out template for bad response
-                $badRequest = [
-                        "message" => "nothing from DB"
-                ];
-
-                //send data back and exit
-                echo json_encode($badRequest);
-                exit;
-        }
 }
 
 //check if the email already exists

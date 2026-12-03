@@ -3,7 +3,8 @@
 header("Content-Type: application/json");
 
 require_once "/var/www/private/connection.php";
-session_start();
+require_once __DIR__ . "/emailVerification.php";
+verificationStartSession();
 
 //1) Check if Valid HTTP request 
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
@@ -26,6 +27,20 @@ session_start();
         }
         if (!is_string($password) || $password === "") {
             rejectLoginInput(400, "Enter your password.");
+        }
+// A pending registration is not a users row and cannot grant login access yet.
+        if (!empty($_SESSION['pending_registration'])
+            && $username === ($_SESSION['pending_registration']['username'] ?? null)) {
+            if (!verificationRequestLimit($pdo)) {
+                rejectLoginInput(429, "Too many requests. Please try again later.");
+            }
+            if (!verificationLoginMatches($_SESSION['pending_registration'], $username, $password, time())) {
+                rejectLoginInput(401, "Wrong details or registration expired. Check your details or register again.");
+            }
+            session_regenerate_id(true);
+            verificationJson(200, ['success' => true, 'verificationRequired' => true,
+                'message' => 'Enter the code sent to your email to finish registration.',
+                'redirect' => '/html/verify-email.html']);
         }
 //5) Attempt to Log the user In 
         $databaseInfo = attemptLogIn($pdo, [

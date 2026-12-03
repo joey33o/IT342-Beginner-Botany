@@ -100,7 +100,11 @@ loginForm.addEventListener("submit", async (event) => {
             const data = await response.json();
 
             if (!response.ok || data.success !== true) {
-                throw new Error("Wrong username or password.");
+                throw new Error(data.message || "Wrong username or password.");
+            }
+            if (data.verificationRequired === true) {
+                window.location.href = "/html/verify-email.html";
+                return;
             }
         }
 
@@ -157,3 +161,6 @@ loginForm.addEventListener("submit", async (event) => {
 //         setBusy(button, false, "", "Verify");
 //     }
 // });
+if (new URLSearchParams(window.location.search).get("verification") === "pending") {
+    showError(loginError, "Code sent. Enter the username and password you just registered with to continue verification.");
+}

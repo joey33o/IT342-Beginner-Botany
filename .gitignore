@@ -1,0 +1,7 @@
+.DS_Store
+backend/vendor/
+backend/config/mail.php
+backend/private/
+.env
+.env.*
+!.env.example

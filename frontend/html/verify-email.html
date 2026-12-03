@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="referrer" content="no-referrer">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'self'">
+    <title>Enter email code | Beginner Botany</title>
+    <style>
+        body { margin:0; font:17px/1.6 system-ui,sans-serif; color:#183b2c; background:#f1f7f2; }
+        header { background:#1c4233; padding:1.1rem 6%; } header a { color:white; text-decoration:none; font-weight:700; }
+        main { max-width:520px; margin:3rem auto; padding:2rem; border:1px solid #d6e1d8; border-radius:14px; background:white; }
+        h1 { font-size:1.8rem; line-height:1.2; } a { color:#22683a; } label,input,button { display:block; }
+        input { box-sizing:border-box; width:100%; padding:.7rem; font:inherit; margin:.4rem 0 1rem; }
+        button { background:#287b3a; color:white; border:0; border-radius:6px; padding:.8rem 1.2rem; font:inherit; cursor:pointer; }
+        button:disabled { opacity:.6; cursor:wait; } .message { padding:.8rem; background:#eef4ef; overflow-wrap:anywhere; }
+        @media(max-width:600px) { main { margin:1rem; padding:1.3rem; } }
+    </style>
+    <script src="../js/email-verification.js?v=code-login-2" defer></script>
+</head>
+<body>
+    <header><a href="home.html">🌱 Beginner Botany</a></header>
+    <main>
+        <h1>Check your email</h1>
+        <p>Enter the 6-digit code we sent to the email you registered with. Check spam too. Your account is created only after the code is verified.</p>
+        <form id="verifyCodeForm">
+            <label for="verificationCode">Verification code</label>
+            <input id="verificationCode" name="code" type="text" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6}" minlength="6" maxlength="6" required aria-describedby="codeHelp">
+            <p id="codeHelp">The code expires after 10 minutes. Use the same browser where you registered.</p>
+            <button id="verifyEmailButton" type="submit">Verify and create account</button>
+        </form>
+        <p id="verificationMessage" class="message" role="status" aria-live="polite">Your registration is waiting for verification.</p>
+        <button id="resendButton" type="button">Resend code</button>
+        <p>Wait at least one minute between emails. A new code replaces the previous one.</p>
+        <p id="resendMessage" role="status" aria-live="polite"></p>
+        <p><a href="register.html">Start registration again</a> · <a href="login.html">Back to login</a></p>
+    </main>
+</body>
+</html>
