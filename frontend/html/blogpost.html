@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Post | Beginner Botany</title>
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+      integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+      crossorigin="anonymous"
+    />
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/content-pages.css" />
+    <link rel="stylesheet" href="../css/blogpost.css" />
+  </head>
+  <body>
+    <a class="visually-hidden-focusable skip-link" href="#main">
+      Skip to main content
+    </a>
+
+    <header>
+      <nav class="navbar navbar-dark navbar-verdant" aria-label="Main">
+        <div class="container">
+          <a class="navbar-brand" href="home.html">🌱 Beginner Botany</a>
+          <div class="navbar-nav flex-row gap-3">
+            <a class="nav-link" href="home.html">Home</a>
+            <a class="nav-link" href="blog.html">Blog</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <main id="main">
+      <header class="content-banner">
+        <h1 id="blogPostTitle">Loading blog post...</h1>
+        <p id="blogPostMeta"></p>
+      </header>
+
+      <div class="content-container">
+        <article class="post blog-detail">
+          <p id="blogPostStatus" role="status">Loading blog post...</p>
+          <img
+            class="blog-detail-image"
+            id="blogPostImage"
+            alt=""
+            hidden
+          />
+          <div
+            class="blog-detail-description"
+            id="blogPostDescription"
+          ></div>
+        </article>
+      </div>
+    </main>
+
+    <footer class="footer-verdant text-center py-3">
+      <small>Beginner Botany &middot; IT 342 Group Project</small>
+    </footer>
+
+    <script src="../js/blogpost.js"></script>
+  </body>
+</html>

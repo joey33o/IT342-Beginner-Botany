@@ -1,0 +1,14 @@
+.blog-detail .blog-detail-image {
+  max-height: 65vh;
+  object-fit: contain;
+}
+
+.blog-detail-description {
+  margin-bottom: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+#blogPostStatus[hidden] {
+  display: none;
+}
