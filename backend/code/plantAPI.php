@@ -5,9 +5,11 @@ header("Content-Type: application/json");
 
 //Make a reference to the Keys file protected inside the directory
 require_once "/var/www/private/keys.php";
+require_once "/var/www/private/logging.php";
 
 //1) Determine the type of HTTP request being sent
         if ($_SERVER["REQUEST_METHOD"] !== "POST") {
+                log_event('INVALID_HTTP', 'User attempted to use wrong request');
 
             header("Allow: POST");
 

@@ -8,6 +8,7 @@
 */
 
 header("Content-Type: application/json");
+require_once "/var/www/private/logging.php";
 
 //Make a reference to the Keys file protected inside the directory
 require_once "/var/www/private/keys.php";

@@ -1,5 +1,6 @@
 
 <?php
+require_once "/var/www/private/logging.php";
 
 // Start the existing PHP session.
 session_start();

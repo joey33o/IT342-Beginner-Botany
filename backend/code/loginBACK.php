@@ -2,6 +2,7 @@
 
 header("Content-Type: application/json");
 
+require_once "/var/www/private/logging.php";
 require_once "/var/www/private/connection.php";
 require_once __DIR__ . "/emailVerification.php";
 verificationStartSession();
@@ -66,6 +67,7 @@ verificationStartSession();
 */
 function rejectLoginInput($status, $message)
 {
+        log_event('INVALID_DATA', $message);
     http_response_code($status);
     echo json_encode(["success" => false, "message" => $message]);
     exit;

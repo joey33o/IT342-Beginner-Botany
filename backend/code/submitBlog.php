@@ -7,6 +7,8 @@ header("Content-Type: application/json");
 require_once "/var/www/private/connection.php";
 session_start();
 
+require_once "/var/www/private/logging.php";
+
 // 1) Decide if the HTTP method is POST and if not send them out
 if ($_SERVER["REQUEST_METHOD"] !== "POST") {
     header("Allow: POST");
@@ -142,6 +144,7 @@ rejectBlogInput(500, "Could not save blog to database.");
 // Send back a consistent JSON error response with an HTTP status code and stop execution
 function rejectBlogInput($status, $message) {
     http_response_code($status);
+    log_event('INVALID_BLOG_INPUT', $message);
     echo json_encode([
         "success" => false,
         "message" => $message,

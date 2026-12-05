@@ -1,0 +1,12 @@
+log_event('INVALID_HTTP', 'User attempted to use wrong request');
+
+log_event('INVALID_LOGIN', $messege);
+log_event('INVALID_REGISTER', $messege );
+log_event('INVALID_BLOG_INPUT', $messege );
+
+
+log_event('INVALID_DATA', 'Data send by client invalid');
+
+log_event('IVALID_DATE', 'Blog Data Invalid');
+
+require_once "/var/www/private/logging.php";

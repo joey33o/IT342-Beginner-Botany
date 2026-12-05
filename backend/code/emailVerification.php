@@ -5,6 +5,8 @@ const VERIFICATION_COOLDOWN = 60;
 const VERIFICATION_HOURLY_LIMIT = 5;
 const VERIFICATION_MAX_ATTEMPTS = 5;
 
+require_once "/var/www/private/logging.php";
+
 function verificationJson(int $status, array $body): never
 {
     http_response_code($status);

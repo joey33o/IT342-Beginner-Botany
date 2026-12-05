@@ -2,6 +2,7 @@
 
 header("Content-Type: application/json");
 require_once "/var/www/private/connection.php";
+require_once "/var/www/private/logging.php";
 
 // This endpoint only serves carousel data; reject other request methods.
 if ($_SERVER["REQUEST_METHOD"] !== "GET") {
@@ -11,6 +12,7 @@ if ($_SERVER["REQUEST_METHOD"] !== "GET") {
         "status" => "error",
         "message" => "Send a GET request.",
     ]);
+    log_event('INVALID_HTTP', 'User attempted to use wrong request');
     exit;
 }
 

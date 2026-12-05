@@ -1,5 +1,7 @@
 <?php
 require_once __DIR__ . '/emailVerification.php';
+require_once "/var/www/private/logging.php";
+
 $data = verificationPost();
 verificationStartSession();
 if (empty($_SESSION['pending_registration'])) {

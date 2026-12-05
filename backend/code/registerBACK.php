@@ -4,6 +4,7 @@ ini_set("pcre.jit", "0");
 header("Content-Type: application/json");
 
 require_once __DIR__ . "/emailVerification.php";
+require_once "/var/www/private/logging.php";
 $data = verificationPost();
 try {
     require_once "/var/www/private/connection.php";
@@ -62,11 +63,13 @@ try {
         session_regenerate_id(true);
         $_SESSION["pending_registration"] = $draft;
         verificationRememberSend($_SESSION, time());
+        log_event('REGISTER_CODE_SENT', "Verification code sent for username: $username ($email)");
         verificationJson(200, ["success" => true, "verificationRequired" => true,
             "message" => "We sent a 6-digit code. Enter your registration details on the login page, then verify the code to finish creating your account.",
             "redirect" => "/html/login.html"]);
 } catch (Throwable $error) {
     error_log("Registration verification failed; check private mail setup and database availability.");
+    log_event('REGISTER_SYSTEM_ERROR', $error->getMessage());
     rejectRegistrationInput(503, "Could not send the verification code. Your account has not been created. Please try again later.");
 }
 
@@ -89,6 +92,7 @@ function validRegistrationPassword($password){
 //Functions to send back response 
 function rejectRegistrationInput($status, $message){
     http_response_code($status);
+    log_event('INVALID_REGISTER', $message);
     echo json_encode(["success" => false, "message" => $message]);
     exit;
 }
@@ -99,12 +103,7 @@ function checkEmailExists($pdo, $email) {
     $stmt->execute([":email" => $email]);
 
     if ($stmt->fetch(PDO::FETCH_ASSOC)) {
-        http_response_code(409); // 409 Conflict
-        echo json_encode([
-            "success" => false,
-            "message" => "That email is already taken. Please choose another."
-        ]);
-        exit();
+        rejectRegistrationInput(409, "That email is already taken. Please choose another.");
     }
 }
 
@@ -114,12 +113,7 @@ function checkUsernameExists($pdo, $username) {
     $stmt->execute([":username" => $username]);
 
     if ($stmt->fetch(PDO::FETCH_ASSOC)) {
-        http_response_code(409); // 409 Conflict
-        echo json_encode([
-            "success" => false,
-            "message" => "That email is already taken. Please choose another."
-        ]);
-        exit();
+       rejectRegistrationInput(409, "That username is already taken. Please choose another.");
     }
 }
 ?>

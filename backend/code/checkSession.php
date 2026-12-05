@@ -1,4 +1,5 @@
 <?php
+require_once "/var/www/private/logging.php";
 
 session_start();
 
