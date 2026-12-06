@@ -1,86 +1,58 @@
-let availablePosts = [];
+document.addEventListener("DOMContentLoaded", () => {
+  const title = document.getElementById("blogPostTitle");
+  const meta = document.getElementById("blogPostMeta");
+  const status = document.getElementById("blogPostStatus");
+  const image = document.getElementById("blogPostImage");
+  const description = document.getElementById("blogPostDescription");
+  // Read the selected post ID from links such as blogpost.html?id=12.
+  const blogId = new URLSearchParams(window.location.search).get("id");
 
-const searchInput = document.getElementById('searchBarCustom');
-const searchButton = document.getElementById('searchBtnCustom');
-const resultsDropdown = document.getElementById('searchResultsCustom');
+  // Use one error state for invalid links and failed/missing posts.
+  const showError = (message) => {
+    title.textContent = "Blog post unavailable";
+    status.textContent = message;
+    meta.textContent = "";
+    image.hidden = true;
+    description.textContent = "";
+  };
 
-// 1. Load all blog posts on page load for instant autocomplete
-document.addEventListener('DOMContentLoaded', async () => {
+  if (!blogId || !/^[1-9]\d*$/.test(blogId)) {
+    showError("This blog link is invalid.");
+    return;
+  }
+
+  async function loadBlogPost() {
     try {
-        const response = await fetch('/api/get-items');
-        if (!response.ok) throw new Error(`Status: ${response.status}`);
-        availablePosts = await response.json();
+      // The FE proxy forwards this request to the backend's single-post endpoint.
+      const response = await fetch(`/blogAPI?id=${encodeURIComponent(blogId)}`, {
+        headers: { Accept: "application/json" },
+      });
+      const data = await response.json();
+
+      if (!response.ok || data.status !== "success" || !data.blog) {
+        throw new Error(data.message || "Could not load this blog post.");
+      }
+
+      const blog = data.blog;
+      // Use textContent for database text so it is displayed as text, not markup.
+      title.textContent = blog.header;
+      meta.textContent = [
+        blog.username ? `By ${blog.username}` : "",
+        blog.created_at || "",
+      ]
+        .filter(Boolean)
+        .join(" · ");
+      image.src = blog.image_path;
+      image.alt = blog.header;
+      image.hidden = false;
+      description.textContent = blog.description;
+      status.hidden = true;
+      document.title = `${blog.header} | Beginner Botany`;
     } catch (error) {
-        console.error('Failed to load posts:', error);
+      console.error("Could not load blog post:", error);
+      showError("Could not load this blog post. Please try again later.");
     }
+  }
+
+  loadBlogPost();
 });
-
-// 2. Filter stored posts as the user types
-searchInput.addEventListener('input', (event) => {
-    const query = event.target.value.trim().toLowerCase();
-
-    if (!query) {
-        resultsDropdown.innerHTML = '';
-        return;
-    }
-
-    const matches = availablePosts.filter(post =>
-        (post.header || '').toLowerCase().includes(query)
-    );
-
-    renderDropdown(matches);
-});
-
-// 3. Navigate on Enter key OR Search button click
-searchInput.addEventListener('keydown', (event) => {
-    if (event.key === 'Enter') {
-        event.preventDefault();
-        goToBlogPost(searchInput.value.trim());
-    }
-});
-
-searchButton.addEventListener('click', () => {
-    goToBlogPost(searchInput.value.trim());
-});
-
-// 4. Navigate when clicking a dropdown suggestion
-resultsDropdown.addEventListener('click', (event) => {
-    const item = event.target.closest('.dropdown-item');
-    if (!item) return;
-
-    goToBlogPost(item.textContent.trim());
-});
-
-// Close dropdown if clicking outside
-document.addEventListener('click', (event) => {
-    if (!event.target.closest('.search-wrapper')) {
-        resultsDropdown.innerHTML = '';
-    }
-});
-
-function goToBlogPost(query) {
-    if (!query) return;
-    // Adjust path if blogpost.html is in /html/blogpost.html vs current folder
-    window.location.href = `blogpost.html?q=${encodeURIComponent(query)}`;
-}
-
-function renderDropdown(matches) {
-    if (matches.length === 0) {
-        resultsDropdown.innerHTML = '<div class="no-match">No matching posts found</div>';
-        return;
-    }
-
-    resultsDropdown.innerHTML = matches
-        .slice(0, 8)
-        .map(post => `<div class="dropdown-item">${escapeHTML(post.header)}</div>`)
-        .join('');
-}
-
-function escapeHTML(str) {
-    if (!str) return '';
-    return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-}
